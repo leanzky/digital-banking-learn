@@ -1,0 +1,338 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="header-main-row">
+      <div>
+        <h1>Digital Banking Analyst Environment</h1>
+        <p>Simulate neobank unit economics, architectural constraints, and balance sheet performance metrics.</p>
+      </div>
+      
+      <nav class="navigation-tabs">
+        <button 
+          [class.active]="activeTab() === 'simulator'" 
+          (click)="activeTab.set('simulator')">
+          📊 Core Simulator
+        </button>
+        <button 
+          [class.active]="activeTab() === 'theory'" 
+          (click)="activeTab.set('theory')">
+          📖 Deep Learning Ledger
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  @if (activeTab() === 'simulator') {
+    <div class="dashboard-grid">
+      
+      <div class="control-sidebar-stack">
+        
+        <div class="control-tab-pills">
+          <button [class.active]="activeControlTab() === 'platform'" (click)="activeControlTab.set('platform')">⚙️ Base</button>
+          <button [class.active]="activeControlTab() === 'lending'" (click)="activeControlTab.set('lending')">💰 Loans</button>
+          <button [class.active]="activeControlTab() === 'interchange'" (click)="activeControlTab.set('interchange')">💳 Card Fees</button>
+        </div>
+
+        @if (activeControlTab() === 'platform') {
+          <section class="control-card fade-in-fast">
+            <h2>1. Core User & Infrastructure Pool</h2>
+            
+            <div class="control-group">
+              <label class="has-tooltip" data-tooltip="The total count of active digital accounts. Driving this up increases system scale.">
+                Total Active Users: <strong>{{ totalUsers() | number }}</strong>
+              </label>
+              <input type="range" min="1000" max="100000" step="1000" [ngModel]="totalUsers()" (ngModelChange)="totalUsers.set($event)">
+            </div>
+
+            <div class="control-group">
+              <label class="has-tooltip" data-tooltip="The average deposit balance per client. This forms your total baseline deposit capital.">
+                Avg Deposit per User: <strong>${{ avgDeposit() | number:'1.2-2' }}</strong>
+              </label>
+              <input type="range" min="50" max="2000" step="50" [ngModel]="avgDeposit()" (ngModelChange)="avgDeposit.set($event)">
+            </div>
+
+            <div class="control-group">
+              <label class="has-tooltip" data-tooltip="Standard percentage spread earned on capital pools not deployed into heavy commercial loans.">
+                Base Account Spread (NIM): <strong>{{ netInterestMargin() }}%</strong>
+              </label>
+              <input type="range" min="0.5" max="8.0" step="0.1" [ngModel]="netInterestMargin()" (ngModelChange)="netInterestMargin.set($event)">
+            </div>
+
+            <div class="control-group">
+              <label class="has-tooltip" data-tooltip="Upfront marketing acquisition expense spent per registered customer.">
+                Acquisition Cost (CAC): <strong>${{ customerAcquisitionCost() }}</strong>
+              </label>
+              <input type="range" min="5" max="50" step="1" [ngModel]="customerAcquisitionCost()" (ngModelChange)="customerAcquisitionCost.set($event)">
+            </div>
+
+            <div class="control-group">
+              <label class="has-tooltip" data-tooltip="Percentage of users terminating relationship monthly. This caps your customer lifecycle duration.">
+                Monthly Churn Rate: <strong>{{ monthlyChurnRate() }}%</strong>
+              </label>
+              <input type="range" min="0.5" max="10.0" step="0.5" [ngModel]="monthlyChurnRate()" (ngModelChange)="monthlyChurnRate.set($event)">
+            </div>
+
+            <div class="control-group">
+              <label>Core Infrastructure Tier</label>
+              <div class="toggle-container">
+                <button [class.active]="architecture() === 'legacy'" (click)="architecture.set('legacy')">Legacy Monolith</button>
+                <button [class.active]="architecture() === 'modern'" (click)="architecture.set('modern')">API-Driven Cloud</button>
+              </div>
+            </div>
+          </section>
+        }
+
+        @if (activeControlTab() === 'lending') {
+          <section class="control-card alternative-accent fade-in-fast">
+            <h2>2. Institutional Lending Engine</h2>
+            <p class="card-context-text">Lending yields high returns (12% APR default), but risks non-performing asset write-downs (Expected Defaults).</p>
+            
+            <div class="control-group">
+              <label class="has-tooltip" data-tooltip="Percentage of aggregate deposit liabilities converted directly into high-yield borrower credit lines.">
+                Deposit Loan Allocation: <strong>{{ lendingAllocation() }}%</strong>
+              </label>
+              <input type="range" min="10" max="90" step="5" [ngModel]="lendingAllocation()" (ngModelChange)="lendingAllocation.set($event)">
+            </div>
+
+            <div class="control-group">
+              <label class="has-tooltip" data-tooltip="Expected Loss / Credit Default Rate. The percentage of outstanding loans written off due to non-repayment.">
+                Expected Credit Defaults: <strong>{{ defaultRate() }}%</strong>
+              </label>
+              <input type="range" min="0.0" max="15.0" step="0.5" [ngModel]="defaultRate()" (ngModelChange)="defaultRate.set($event)">
+            </div>
+          </section>
+        }
+
+        @if (activeControlTab() === 'interchange') {
+          <section class="control-card transaction-accent fade-in-fast">
+            <h2>3. Interchange Transaction Engine</h2>
+            <p class="card-context-text">Earn immediate, non-interest fee revenue (1.5% take rate) every single time an active user swipes their banking card.</p>
+            
+            <div class="control-group">
+              <label class="has-tooltip" data-tooltip="The proportion of total users carrying out merchant card purchases on a monthly basis.">
+                Active Card Transactors: <strong>{{ activeTransactorsPercent() }}%</strong>
+              </label>
+              <input type="range" min="10" max="100" step="5" [ngModel]="activeTransactorsPercent()" (ngModelChange)="activeTransactorsPercent.set($event)">
+            </div>
+
+            <div class="control-group">
+              <label class="has-tooltip" data-tooltip="Average monetary spending executed on the platform card per active user each month.">
+                Avg Monthly Swipe Volume: <strong>${{ avgMonthlySwipeVolume() }}</strong>
+              </label>
+              <input type="range" min="10" max="500" step="10" [ngModel]="avgMonthlySwipeVolume()" (ngModelChange)="avgMonthlySwipeVolume.set($event)">
+            </div>
+          </section>
+        }
+      </div>
+
+      <div class="metrics-sidebar-display">
+        <div class="metric-card highlight has-tooltip" data-tooltip="Total pool of deposit capital belonging to consumers.">
+          <h3>Total Deposit Base</h3>
+          <p class="value">${{ totalDepositBase() | number:'1.0-0' }}</p>
+        </div>
+
+        <div class="metric-card loan-metric-border has-tooltip" data-tooltip="Total dollar volume actively deployed into lending assets. Yielding 12% baseline minus expected defaults.">
+          <h3>Active Loan Book Size</h3>
+          <p class="value">${{ totalLoanBookSize() | number:'1.0-0' }}</p>
+          <small class="risk-indicator">Expected Risk Loss: -${{ annualCreditDefaultLoss() | number:'1.0-0' }}/yr</small>
+        </div>
+
+        <div class="metric-card interchange-metric-border has-tooltip" data-tooltip="Gross fee revenue generated purely from processing merchant card transactions (1.5% take-rate). Completely separate from lending risk.">
+          <h3>Monthly Fee Income</h3>
+          <p class="value">${{ monthlyInterchangeRevenue() | number:'1.2-2' }}</p>
+          <small>Active Swipers: {{ totalActiveTransactors() | number:'1.0-0' }} users</small>
+        </div>
+
+        <div class="metric-card overall-revenue-card" [ngClass]="{'negative': netMonthlyIncome() < 0}" data-tooltip="Aggregated net income combining account spreads, risk-adjusted loan returns, and transactional interchange metrics, minus operating overhead.">
+          <h3>Combined Net Monthly Profit</h3>
+          <p class="value">${{ netMonthlyIncome() | number:'1.2-2' }}</p>
+          <small>OpEx: ${{ monthlyOperationalOverhead() | number:'1.0-0' }}/mo</small>
+        </div>
+
+        <div class="metric-card evaluation-box has-tooltip" data-tooltip="Comprehensive evaluation metric confirming if your integrated customer model safely generates enough profit to recoup customer acquisition overhead.">
+          <h3>Unit Economics Health Matrix</h3>
+          <div class="ltv-cac-display">
+            <div>
+              <span class="label">Customer LTV:</span>
+              <span class="sub-value">${{ customerLifetimeValue() | number:'1.2-2' }}</span>
+            </div>
+            <div>
+              <span class="label">Integrated LTV:CAC:</span>
+              <span class="sub-value font-bold">{{ ltvToCacRatio() | number:'1.2-2' }}x</span>
+            </div>
+          </div>
+          <div class="status-badge" [ngClass]="ltvStatus().class">
+            System Valuation: {{ ltvStatus().label }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  } @else {
+    <section class="theory-workspacefade">
+      <div class="theory-lead-card">
+        <h2>🔰 Beginner's Guide to Digital Banking Business Analysis</h2>
+        <p>Welcome! As a Business Analyst (BA), your job is to translate complex banking metrics into clear functional software requirements. Let's master the foundational concepts step-by-step.</p>
+      </div>
+
+      <div class="theory-layout-grid">
+        
+        <div class="concept-breakdown-card">
+          <h3>1. Balance Sheet Core: Deposits vs. Loans</h3>
+          <p>In retail tech, users are just accounts. In banking, users are a source of capital. How a bank handles this capital determines whether it survives:</p>
+          <ul>
+            <li><strong>Deposit Base (Liabilities):</strong> The money users store in your bank. It is technically a <em>liability</em> because the bank owes this money back to the users whenever they want to withdraw it.</li>
+            <li><strong>Loan Book (Assets):</strong> The money the bank lends out to individuals or companies. It is an <em>asset</em> because it generates interest income back to the bank over time.</li>
+          </ul>
+          <div class="math-formula-box">
+            <code>Total Deposits = Users × Average User Balance</code>
+          </div>
+        </div>
+
+        <div class="concept-breakdown-card">
+          <h3>2. Net Interest Margin (NIM) vs. Lending Yield</h3>
+          <p>Banks make money on the gap between what they charge for loans and what they pay out to depositors:</p>
+          <ul>
+            <li><strong>Net Interest Margin (NIM):</strong> The baseline profit percentage a bank makes on everyday unlent funds (e.g., placing money safely with the central bank).</li>
+            <li><strong>Lending Yield:</strong> High-yield interest earned by actively extending lines of credit. In your simulator, this is set to a fixed premium <strong>12% APR</strong>.</li>
+          </ul>
+          <div class="math-formula-box">
+            <code>Lending Profit = (Loan Volume × 12%) - Credit Defaults</code>
+          </div>
+        </div>
+
+        <div class="concept-breakdown-card">
+          <h3>3. Credit Risk & Expected Loss</h3>
+          <p>When you allocate a high percentage of deposits to loans, your revenue potential spikes. However, some people will always fail to pay you back. This is called **Credit Risk**.</p>
+          <p>If your <strong>Expected Credit Defaults</strong> slider is set higher than your baseline profit generation margins, your digital bank will bleed money rapidly, regardless of how many users you acquire.</p>
+          <div class="math-formula-box">
+            <code>Expected Loss = Loan Volume × Default Rate (%)</code>
+          </div>
+        </div>
+
+        <div class="concept-breakdown-card">
+          <h3>4. Card Interchange & Swipe Fees</h3>
+          <p>What if you want to make money without taking on loan default risks? This is where <strong>Non-Interest Income</strong> comes in.</p>
+          <p>Every time a user pays for groceries with your bank card, Visa or Mastercard charges the retail merchant an **Interchange Fee**. Your bank collects a fixed share (e.g., <strong>1.5% Take Rate</strong>) of that transaction volume as pure, risk-free profit.</p>
+          <div class="math-formula-box">
+            <code>Interchange Income = Active Swipers × Monthly Spend × 1.5%</code>
+          </div>
+        </div>
+
+        <div class="concept-breakdown-card full-span-card">
+          <h3>5. The Golden Metric Group: CAC, Churn, and Lifetime Value (LTV)</h3>
+          <p>As a Business Analyst, you must monitor whether user acquisition costs are sustainable. If it costs more to attract a customer than that customer generates before leaving, the business model is broken.</p>
+          
+          <div class="banking-keywords-grid">
+            <div class="keyword-pill">
+              <strong>Customer Acquisition Cost (CAC)</strong>
+              <p>The total marketing and sales dollar amount spent to gain one single new active user.</p>
+            </div>
+            <div class="keyword-pill">
+              <strong>Monthly Churn Rate</strong>
+              <p>The percentage of your total user base that closes accounts or goes completely inactive each month.</p>
+            </div>
+            <div class="keyword-pill">
+              <strong>Customer Lifetime Value (LTV)</strong>
+              <p>The projected total net profit a single user will generate for your platform before they churn.</p>
+            </div>
+          </div>
+
+          <div class="math-formula-box">
+            <code>Target Unit Economics Health: LTV : CAC Ratio ≥ 3.0x</code>
+          </div>
+          <p><em>Analyst Takeaway:</em> If your LTV:CAC ratio drops below 1.5x, your marketing spend is too high or your users are churning too quickly for the platform to remain viable.</p>
+        </div>
+
+        <div class="concept-breakdown-card full-span-card">
+          <h3>6. Core Infrastructure Systems Interoperability</h3>
+          <p>The choice of core software architecture fundamentally dictates a digital bank's operational expenses (OpEx). BAs must understand how these systems process transactions behind the scenes:</p>
+          
+          <div class="comparison-table-wrapper">
+            <table class="banking-comparison-table">
+              <thead>
+                <tr>
+                  <th>Architectural Component</th>
+                  <th>Legacy Monolithic Mainframe</th>
+                  <th>Cloud-Native API Mesh</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Data Processing Engine</strong></td>
+                  <td>End-of-Day (EOD) batch processing queues. Balances update overnight.</td>
+                  <td>Real-time event streaming ledgers. Balances update instantly.</td>
+                </tr>
+                <tr>
+                  <td><strong>User Registration Flow (KYC)</strong></td>
+                  <td>Manual identity document verification queues that can take days to clear.</td>
+                  <td>Automated microservices matching e-KYC databases in seconds.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cost Architecture Structure</strong></td>
+                  <td>High, fixed hardware upkeep and expensive third-party software licenses.</td>
+                  <td>Elastic, usage-based cloud resource allocation costs.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="concept-breakdown-card full-span-card analyst-kit-border">
+          <h3>🛠️ 7. The Business Analyst Toolkit: Documentation Blueprint</h3>
+          <p>In an interview, saying <em>"I understand unit economics"</em> is good. But showing them that you know how to write <strong>Agile User Stories</strong> and design **System Data Flowcharts** to handle business errors is what gets you hired.</p>
+          
+          <div class="toolkit-grid">
+            
+            <div class="toolkit-column">
+              <h4>A. Translating Business Logic into Agile User Stories</h4>
+              <p>Developers cannot read code formulas like <code>ltvToCacRatio()</code> directly off a notepad. As a BA, you translate them into structured requirement cards:</p>
+              
+              <div class="example-story-box">
+                <span class="story-tag">User Story #1: Automated Churn Risk Safeguard</span>
+                <p><strong>As a:</strong> Risk Management Dashboard Analyst</p>
+                <p><strong>I want to:</strong> See a visual warning system activate automatically whenever the simulator's customer LTV:CAC health ratio falls under critical thresholds</p>
+                <p><strong>So that I can:</strong> Instantly target and diagnose unsustainable marketing or attrition leaks before committing company budget.</p>
+                
+                <h5>Acceptance Criteria (How Developers Test Your Requirement):</h5>
+                <ul>
+                  <li>Given the system calculates an <code>ltvToCacRatio()</code> >= 3.0, the UI badge must display green with the label <code>Optimal Health</code>.</li>
+                  <li>Given the system calculates an <code>ltvToCacRatio()</code> between 1.5 and 2.9, the badge must display amber with the label <code>Caution Warning</code>.</li>
+                  <li>Given the ratio drops below 1.5, the badge must instantly switch to red CSS class <code>badge-danger</code>, display <code>Critical Churn Risk</code>, and trigger an explicit warning sub-text.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="toolkit-column">
+              <h4>B. Mapping System Logic via Process Flowcharts</h4>
+              <p>Before writing database scripts or backend code, a BA maps out data logic steps. This prevents logic traps (e.g., stopping a user from withdrawing money they don't have, or handling invalid inputs).</p>
+              
+              
+              
+              <div class="flowchart-walkthrough-box">
+                <h5>Standard Fintech System Flowchart Structure:</h5>
+                <ol>
+                  <li><strong>Start Node:</strong> Client enters registration details and uploads proof of identity on their phone app.</li>
+                  <li><strong>Decision Gateway (Data Validation):</strong> Does the uploaded file match correct formatting rules and text patterns? 
+                    <ul>
+                      <li>❌ <em>If No:</em> Reject submission, pass error message to mobile front-end: <code>"Invalid File Format"</code>. Loop back to Start.</li>
+                      <li> can you just adjust this part?</li>
+                    </ul>
+                  </li>
+                  <li><strong>Integration Request Step:</strong> Core API triggers an automated asynchronous secure microservice call out to the national civil identity registry.</li>
+                  <li><strong>Final Validation Check:</strong> Does the record return a verified match score?
+                    <ul>
+                      <li>❌ <em>If No:</em> Mark account state as <code>FLAGGED_PENDING_MANUAL_REVIEW</code> and route to back-office operational dashboard.</li>
+                      <li> can you just fix this?</li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  }
+</div>

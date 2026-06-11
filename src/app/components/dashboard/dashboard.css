@@ -1,0 +1,408 @@
+:host {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #1e293b;
+  background-color: #f8fafc;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  margin-bottom: 2.5rem;
+}
+
+.dashboard-header h1 {
+  font-size: 2.25rem;
+  color: #0f172a;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+
+.dashboard-header p {
+  color: #64748b;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* Header Alignment row for Tabs layout */
+.header-main-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 1.5rem;
+}
+
+.navigation-tabs {
+  display: flex;
+  background-color: #e2e8f0;
+  padding: 0.25rem;
+  border-radius: 8px;
+}
+
+.navigation-tabs button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  background: transparent;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.navigation-tabs button.active {
+  background-color: #ffffff;
+  color: #2563eb;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+
+/* Grid Layout Splitting */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr; 
+  gap: 2rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.control-sidebar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Compact Sub-Tab Navigation Elements */
+.control-tab-pills {
+  display: flex;
+  gap: 0.5rem;
+  background-color: #f1f5f9;
+  padding: 0.35rem;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.control-tab-pills button {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.15s ease-in-out;
+}
+
+.control-tab-pills button.active {
+  background-color: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+.control-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.05);
+}
+
+.control-card h2 {
+  font-size: 1.1rem;
+  color: #0f172a;
+  margin: 0 0 1.25rem 0;
+  font-weight: 600;
+}
+
+.card-context-text {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: -1rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.4;
+}
+
+.control-group {
+  margin-bottom: 1.25rem;
+}
+
+.control-group:last-child {
+  margin-bottom: 0;
+}
+
+.control-group label {
+  display: block;
+  font-size: 0.875rem;
+  color: #475569;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.control-group label strong {
+  color: #0f172a;
+}
+
+.control-group input[type="range"] {
+  width: 100%;
+  display: block;
+}
+
+.toggle-container {
+  display: flex;
+  background-color: #f1f5f9;
+  padding: 0.25rem;
+  border-radius: 6px;
+}
+
+.toggle-container button {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  border: none;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.toggle-container button.active {
+  background-color: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+/* Right-side analytical dynamic card grid */
+.metrics-sidebar-display {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.metric-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.05);
+}
+
+.metric-card h3 {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.metric-card .value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.25rem 0;
+}
+
+.metric-card small {
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.metric-card.highlight {
+  border-left: 4px solid #2563eb;
+}
+
+.metric-card.negative .value {
+  color: #dc2626;
+}
+
+/* Custom Borders for Lending & Interchange Engines */
+.alternative-accent { border-top: 4px solid #f59e0b !important; }
+.transaction-accent { border-top: 4px solid #10b981 !important; }
+.loan-metric-border { border-left: 4px solid #f59e0b !important; }
+.interchange-metric-border { border-left: 4px solid #10b981 !important; }
+
+.overall-revenue-card {
+  background-color: #f8fafc;
+  border: 2px solid #0f172a !important;
+}
+.overall-revenue-card .value { color: #2563eb; }
+.risk-indicator { color: #b91c1c !important; font-weight: 500; }
+
+/* Unit Economics Matrix Spanning */
+.metrics-sidebar-display .evaluation-box {
+  grid-column: span 2;
+}
+
+.ltv-cac-display {
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ltv-cac-display .label { font-size: 0.875rem; color: #64748b; }
+.ltv-cac-display .sub-value { display: block; font-size: 1.25rem; font-weight: 600; color: #0f172a; margin-top: 0.25rem; }
+.font-bold { font-weight: 700 !important; }
+
+.status-badge {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.badge-success { background-color: #d1fae5; color: #065f46; }
+.badge-warning { background-color: #fef3c7; color: #92400e; }
+.badge-danger { background-color: #fee2e2; color: #991b1b; }
+
+/* Theory Tab Workspace Panel Styles */
+.theory-workspacefade { animation: componentQuickFade 0.2s ease-out; }
+.theory-lead-card { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #ffffff; padding: 2rem; border-radius: 12px; margin-top: 1.5rem; margin-bottom: 2rem; }
+.theory-lead-card h2 { margin: 0 0 0.5rem 0; font-size: 1.5rem; }
+.theory-lead-card p { margin: 0; color: #94a3b8; font-size: 1rem; }
+.theory-layout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; }
+.concept-breakdown-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 2rem; box-shadow: 0 1px 3px rgb(0 0 0 / 0.05); }
+.concept-breakdown-card h3 { margin-top: 0; color: #0f172a; font-size: 1.2rem; border-left: 4px solid #2563eb; padding-left: 0.75rem; }
+.concept-breakdown-card p { color: #475569; line-height: 1.6; font-size: 0.95rem; }
+.math-formula-box { background-color: #f1f5f9; padding: 1rem; border-radius: 6px; border-left: 4px solid #64748b; margin: 1.25rem 0; }
+.math-formula-box code { font-family: 'Courier New', Courier, monospace; font-weight: 700; color: #0f172a; font-size: 1rem; }
+.full-span-card { grid-column: 1 / -1; }
+.comparison-table-wrapper { overflow-x: auto; margin-top: 1.5rem; }
+.banking-comparison-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+.banking-comparison-table th, .banking-comparison-table td { padding: 1rem; border-bottom: 1px solid #e2e8f0; }
+.banking-comparison-table th { background-color: #f8fafc; color: #334155; font-weight: 600; }
+
+/* Engine Hover Tooltips Styling */
+.has-tooltip { position: relative; cursor: help; }
+.has-tooltip::after {
+  content: attr(data-tooltip); position: absolute; bottom: 125%; left: 50%; transform: translateX(-50%) scale(0.95);
+  background-color: #0f172a; color: #f8fafc; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.8rem;
+  font-weight: 400; line-height: 1.4; width: 260px; text-transform: none; z-index: 50; opacity: 0;
+  pointer-events: none; transition: opacity 0.15s ease-in-out, transform 0.15s ease-in-out;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+.has-tooltip::before {
+  content: ''; position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%);
+  border-width: 6px; border-style: solid; border-color: #0f172a transparent transparent transparent;
+  z-index: 50; opacity: 0; pointer-events: none; transition: opacity 0.15s ease-in-out;
+}
+.has-tooltip:hover::after, .has-tooltip:hover::before { opacity: 1; transform: translateX(-50%) scale(1); }
+label.has-tooltip { border-bottom: 1px dashed #cbd5e1; display: inline-flex !important; width: 100%; }
+
+/* Fast animations switching transitions */
+.fade-in-fast { animation: componentQuickFade 0.2s ease-out; }
+@keyframes componentQuickFade {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .metrics-sidebar-display .evaluation-box { grid-column: span 1; }
+}
+
+/* Beginner Glossary Layout Additions */
+.banking-keywords-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.keyword-pill {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.keyword-pill strong {
+  display: block;
+  color: #2563eb;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.keyword-pill p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* Business Analyst Toolkit Section Styles */
+.analyst-kit-border {
+  border-top: 5px solid #2563eb !important;
+  background-color: #fdfdfd;
+}
+
+.toolkit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.toolkit-column h4 {
+  color: #0f172a;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.example-story-box {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+
+.story-tag {
+  display: inline-block;
+  background-color: #3b82f6;
+  color: #ffffff;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.example-story-box h5, .flowchart-walkthrough-box h5 {
+  font-size: 0.9rem;
+  color: #1e293b;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.example-story-box ul, .flowchart-walkthrough-box ol {
+  padding-left: 1.25rem;
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.flowchart-walkthrough-box {
+  background-color: #fafafa;
+  border-left: 4px solid #10b981;
+  padding: 1.25rem;
+  border-radius: 0 8px 8px 0;
+}
